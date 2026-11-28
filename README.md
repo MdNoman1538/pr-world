@@ -47,7 +47,12 @@ Author: Md Abdullah Al Noman · November 2026
 
 Files: `render.yaml` (service), `requirements.txt` (packages), `start.sh` (starts the server on `$PORT`).
 
-## Deploy on Vercel (free)
+## Show it on Vercel without a backend (recommended for a portfolio)
+
+Import this repo in Vercel with **Root Directory `showcase`**. It serves the finished 12-PR run as a
+static site: no server, no secrets, nothing to sleep. See `showcase/README.md`.
+
+## Deploy on Vercel with the server (free)
 
 1. Vercel → **Add New → Project** → import this repo. Keep the root directory as the repository root.
    Vercel finds `app.py` and installs `requirements.txt`.
