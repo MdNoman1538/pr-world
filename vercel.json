@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app.py": {
+      "maxDuration": 30,
+      "excludeFiles": "{world-v5/runs/**,world-v5/bank/**,world-v5/seed/**,world-v5/viewer2/src/**,world-v5/viewer2/node_modules/**,world-v5/server/tests/**,**/__pycache__/**,**/*.db,**/.env,*.pdf}"
+    }
+  }
+}

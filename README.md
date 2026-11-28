@@ -46,3 +46,17 @@ Author: Md Abdullah Al Noman · November 2026
 3. Free services sleep when idle (first visit takes about a minute). Demo mode has no sign-in: use Menu → View as.
 
 Files: `render.yaml` (service), `requirements.txt` (packages), `start.sh` (starts the server on `$PORT`).
+
+## Deploy on Vercel (free)
+
+1. Vercel → **Add New → Project** → import this repo. Keep the root directory as the repository root.
+   Vercel finds `app.py` and installs `requirements.txt`.
+2. In **Settings → Environment Variables**, add `PRW_SESSION_SECRET` and `PRW_SIGNING_SECRET`, each
+   a long random string (`python3 -c "import secrets; print(secrets.token_hex(32))"`).
+3. Deploy. The app opens on the finished 12-PR run.
+
+On Vercel only `/tmp` can be written, and it is wiped when an instance stops. Sign-offs, feedback and
+admin changes therefore last only until then, and each cold start begins again from the demo people.
+That's fine for showing the app. For a team that keeps its records, use Render or another host with
+a disk. Files: `app.py` (entrypoint, writes its config to `/tmp`), `vercel.json` (leaves the build
+inputs and test runs out of the bundle).
